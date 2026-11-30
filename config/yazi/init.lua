@@ -56,32 +56,8 @@ end
 local git_ok, git = pcall(require, "git")
 if git_ok and git and git.setup then git:setup() end
 
--- Mermaid renderer: configured for high-res Retina local mmdc rendering
-local mermaid_ok, mermaid = pcall(require, "mermaid")
-if mermaid_ok and mermaid and mermaid.setup then
-  mermaid:setup {
-    backend = "mmdc",
-    format = "png",
-    timeout = 10,
-  }
-end
-
 local mime_ok, mime = pcall(require, "mime-ext")
 if mime_ok and mime and mime.setup then mime:setup() end
-
--- LaTeX renderer: tectonic → PDF → pdftoppm → PNG (Adaptive DPI)
-local latex_ok, latex = pcall(require, "latex")
-if latex_ok and latex and latex.setup then latex:setup {
-  timeout = 15,
-  dpi = "auto",
-} end
-
--- Markdown renderer: glow with atomic disk cache
-local md_ok, md = pcall(require, "markdown")
-if md_ok and md and md.setup then md:setup {
-  style = "dark",
-  timeout = 15,
-} end
 
 -- Fast Ripgrep & FD Search Engine: frank.yazi with Bat preview
 local frank_ok, frank = pcall(require, "frank")
