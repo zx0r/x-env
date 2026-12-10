@@ -34,7 +34,7 @@ This repository adheres to the **Diátaxis** documentation framework, segregatin
 
 | Regulatory / Technical Standard | Benchmark Level | Implementation in `~/.ssh/` & `~/.config/sops/` |
 | :--- | :--- | :--- |
-| **RFC 4251 Architecture** | Protocol Domain Partitioning | Strict separation of Target Scoping (`10_hosts.conf`), Connection (`80_connection.conf`), Authentication (`85_authentication.conf`), and Transport (`90_transport.conf`). |
+| **RFC 4251 Architecture** | Protocol Domain Partitioning | Strict separation of Target Scoping (`10-host.conf`), Connection (`80-connect.conf`), Authentication (`85-auth.conf`), and Transport (`90-transport.conf`). |
 | **NIST SP 800-131A Rev. 2** | Cryptographic Transitions | Transition from classical ECDH to Post-Quantum Hybrid (ML-KEM-768). Legacy 3DES, CBC, SHA-1 completely removed. |
 | **NIST FIPS 203 (ML-KEM)** | Primary Post-Quantum KEX | `mlkem768x25519-sha256` prioritized as system default key exchange. |
 | **NIST FIPS 204 (ML-DSA)** | Post-Quantum Digital Signatures | `ssh-mldsa44-ed25519@openssh.com` enabled in HostKeyAlgorithms & PubkeyAcceptedAlgorithms. |
