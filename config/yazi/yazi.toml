@@ -184,7 +184,7 @@ rules = [
 #   Tier 1: .mmd / .mermaid → mermaid.yazi (mmdc → PNG → ya.image_show)
 #   Tier 2: .md / .markdown → markdown.yazi (glow ANSI cache, auto-delegates to
 #           mermaid.yazi when ```mermaid blocks detected)
-#   Tier 3: .tex            → latex.yazi (tectonic → PDF → pdftoppm → PNG)
+#   Tier 3: .tex            → ii (direct KGP rendering)
 #   Tier 4: .bib/.sty/.cls  → bat.yazi (syntax highlighting, no compilation)
 #   Tier 5: Code / text/*   → bat.yazi (syntax highlighting via bat --theme=x)
 # ==============================================================================
@@ -198,7 +198,7 @@ prepend_fetchers = [
 
 prepend_preloaders = [
   # ── Preload Tier 1: `ii` IPC Socket Coprocessor (Markdown, Math, Diagrams, Notebooks, Quarto) ──
-  { url = "*.{md,markdown,mdx,qmd,rmd,ipynb,mmd,mermaid,dot,gv,svg,svgz,tex,latex,typ,typst,chem,mhchem,html,htm,csv,tsv,vl,vega,vega-lite,plotly,zip,jar,whl,tar,tgz,tbz2,txz,tzst}", run = "ii" },
+  { url = "*.{md,markdown,mdx,qmd,rmd,ipynb,mmd,mermaid,dot,gv,svg,svgz,tex,latex,typ,typst,chem,mhchem,html,htm,csv,tsv,vl,vega,vega-lite,plotly,pdf,zip,jar,whl,tar,tgz,tbz2,txz,tzst}", run = "ii" },
 ]
 
 prepend_previewers = [
@@ -208,6 +208,8 @@ prepend_previewers = [
   { url = "*.{mmd,mermaid,dot,gv,svg,svgz,vl,vega,vega-lite,plotly,chem,mhchem,html,htm}", run = "ii" },
   { url = "*.{csv,tsv}", run = "ii" },
   { url = "*.{tex,latex,typ,typst}", run = "ii" },
+  { mime = "application/pdf", run = "ii" },
+  { url = "*.pdf", run = "ii" },
 
   # ── Tier 1: AI / ML Models & Tensors (Zero-RAM Header Inspection) ───────────────
   { url = "*.safetensors", run = 'piper -- python3 -c "import sys,struct,json; f=open(sys.argv[1],\"rb\"); n=struct.unpack(\"<Q\",f.read(8))[0]; h=json.loads(f.read(n)); print(\"=== SafeTensors (%d tensors) ===\" % len(h)); [print(f\"{k:40} {v.get(\x27dtype\x27,\x27\x27):8} {v.get(\x27shape\x27,[])}\") for k,v in list(h.items())[:80] if k!=\"__metadata__\"]" "$1"' },

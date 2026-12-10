@@ -160,8 +160,8 @@ globs = [
   { url = "*dev/own*", text = " ", fg = "#00ff00" },
   { url = "*/nda", text = "󰌾 ", fg = "#ff0000" },
   { url = "*/own", text = " ", fg = "#00ff00" },
-  { url = "AGENTS*", text = " ", fg = "#ff2a6d" },
-  { url = "agents*", text = " ", fg = "#ff2a6d" },
+  { url = "AGENTS*", text = " ", fg = "#D0C5B8" },
+  { url = "agents*", text = " ", fg = "#D0C5B8" },
 
   # ─── Frontend, Styles & Build Modules ─────────────────────────
   { url = "*.blade.php", text = " ", fg = "#ed8796", fg_dark = "#ed8796", fg_light = "#ed8796" },
@@ -315,10 +315,7 @@ files = [
   { name = "docker-compose.yaml", text = "󰡨 ", fg = "#89b4fa" },
   { name = "compose.yml", text = "󰡨 ", fg = "#89b4fa" },
   { name = "compose.yaml", text = "󰡨 ", fg = "#89b4fa" },
-  { name = "AGENTS.md", text = " ", fg = "#ff2a6d" },
-  { name = "agents.md", text = " ", fg = "#ff2a6d" },
-  { name = "AGENTS", text = " ", fg = "#ff2a6d" },
-  { name = "agents", text = " ", fg = "#ff2a6d" },
+  { name = "AGENTS.md", text = " ", fg = "#D0C5B8" },
   { name = ".SRCINFO", text = "󰣇 ", fg = "#89b4fa", fg_dark = "#8aadf4", fg_light = "#8aadf4" },
   { name = ".Xauthority", text = " ", fg = "#fab387", fg_dark = "#f5a97f", fg_light = "#f5a97f" },
   { name = ".Xresources", text = " ", fg = "#fab387", fg_dark = "#f5a97f", fg_light = "#f5a97f" },
