@@ -104,7 +104,7 @@ sequenceDiagram
     Note over JJ: signing.behavior = "own"<br/>signing.backend = "ssh"
     JJ->>SSHKeygen: Invoke ssh-keygen -Y sign -n git -f <pubkey>
     SSHKeygen->>Agent: Query SSH_AUTH_SOCK (~/.ssh/ssh_auth_sock)
-    Agent->>SEP: Request ECDSA P-256 signature
+    Agent->>SEP: Request ECDSA P-384 signature
     SEP-->>Dev: Biometric Challenge: Touch ID Prompt
     Dev->>SEP: Biometric Touch ID Authenticated
     SEP-->>Agent: Hardware signature returned (Key stays in SEP)
@@ -184,6 +184,6 @@ Jujutsu operates with three coordinated diff and merge drivers:
 * **Jujutsu Documentation**: https://docs.jj-vcs.dev/latest/
 * **RFC 8308** (SSH Extension Negotiation & Signature Standards)
 * **OpenSSH PROTOCOL.sshsig**: https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig
-* **FIPS 186-4**: Digital Signature Standard (ECDSA P-256 / Secure Enclave)
+* **FIPS 186-4**: Digital Signature Standard (ECDSA P-384 / Secure Enclave)
 * **XDG Base Directory Specification**: https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html
 * **Tree-sitter & Mergiraf**: https://mergiraf.org/

@@ -13,13 +13,13 @@ This directory houses static, public cryptographic identities (`.pub`) decoupled
 ~/.ssh/id/<name>_<keytype>@<provider>.pub
 ```
 Example:
-`~/.ssh/id/zx0r_ecdsa-sha2-nistp256@github.pub`
+`~/.ssh/id/zx0r_ecdsa-sha2-nistp384@github.pub`
 
 ## How to Export & Copy Your Public Key
 
 ### Option A: From Apple Secure Enclave (Secretive) via CLI
 ```bash
-ssh-add -L | grep ecdsa-sha2-nistp256 > ~/.ssh/id/zx0r_ecdsa-sha2-nistp256@github.pub
+ssh-add -L | grep ecdsa-sha2-nistp384 > ~/.ssh/id/zx0r_ecdsa-sha2-nistp384@github.pub
 ```
 
 ### Option B: From Secretive GUI

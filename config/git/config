@@ -11,7 +11,7 @@
 #            age 1.3+ | Secretive (SEP) 4.0+ | Jujutsu 0.46+ | Lazygit 0.66+ |
 #            GitUI 0.28+ | Tig 2.6+ | Gitleaks 8.30+ | Cocogitto 7.0+ | Lefthook 2.2+
 # Target   : ~/.config/git/config
-# Standards: OpenSSH 10.5+ PROTOCOL.sshsig, FIPS 186-4 (ECDSA P-256 / Secure Enclave),
+# Standards: OpenSSH 10.5+ PROTOCOL.sshsig, FIPS 186-4 (ECDSA P-384 / Secure Enclave),
 #            RFC 8308, Git Wire Protocol v2, Strict XDG Base Directory Specification
 # ==============================================================================
 

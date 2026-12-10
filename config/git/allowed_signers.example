@@ -20,8 +20,8 @@
 #
 # Examples:
 #
-# Apple Secure Enclave / Secretive (NIST P-256):
-# user@example.com namespaces="git" ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABB... user@workstation
+# Apple Secure Enclave / Secretive (NIST P-384):
+# user@example.com namespaces="git" ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABh... user@workstation
 #
 # FIDO2 / YubiKey (ecdsa-sk):
 # user@example.com namespaces="git" sk-ecdsa-sha2-nistp256@openssh.com AAAAGnNrLWVjZHNhLXNoYTItbmlzdHAyNTZ... user@yubikey

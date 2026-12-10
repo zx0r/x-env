@@ -2,7 +2,7 @@
 
 > Platform: macOS Sequoia / Sonoma (Apple Silicon arm64 Darwin 25+) Standard: Strict XDG Base
 > Directory Specification (`$XDG_CONFIG_HOME/gh`) Stack: GitHub CLI 2.102+ | macOS Keychain (Secure
-> Storage) | Apple Secure Enclave (SEP ECDSA-P256) | Delta 0.20+ | gh-dash v4.26+ | fzf 0.50+ | jq
+> Storage) | Apple Secure Enclave (SEP ECDSA-P384) | Delta 0.20+ | gh-dash v4.26+ | fzf 0.50+ | jq
 > 1.7+
 
 ---
@@ -29,7 +29,7 @@ This architecture establishes a **System-as-Interface** reference deployment for
    **macOS Keychain** via secure storage integration. Flat configuration files contain zero
    sensitive bearer tokens (`hosts.yml` tracks metadata only).
 2. **Hardware-Bound Transport Unification**: Seamless alignment between local Apple Silicon **Secure
-   Enclave Processor (SEP)** SSH keys (`~/.ssh/zx0r_ecdsa-sha2-nistp256@github.pub`), Git
+   Enclave Processor (SEP)** SSH keys (`~/.ssh/id/zx0r_ecdsa-sha2-nistp384@github.pub`), Git
    configuration (`core.pager = delta`, `protocol.version = 2`), and GitHub CLI
    (`git_protocol: ssh`).
 3. **Telemetry & Latency Neutralization**: Zero outbound telemetry egress (`telemetry: disabled`)
@@ -62,7 +62,7 @@ This architecture establishes a **System-as-Interface** reference deployment for
                    │                     │                      │
 ┌──────────────────▼──────────┐ ┌────────▼──────────┐ ┌─────────▼──────────────┐
 │  macOS Keychain Services    │ │  Apple SEP / SSH  │ │  Terminal Highlighting │
-│  Domain: github.com         │ │  ECDSA P-256      │ │  Delta syntax pager    │
+│  Domain: github.com         │ │  ECDSA P-384      │ │  Delta syntax pager    │
 │  Account: zx0r              │ │  Protocol v2      │ │  Bubbletea TUI (dash)  │
 │  Zero Plaintext on Disk     │ │  Non-exportable   │ │  Truecolor ANSI (24bit)│
 └──────────────────┬──────────┘ └────────┬──────────┘ └─────────┬──────────────┘
@@ -139,7 +139,7 @@ github.com:
   while commit headers authenticate via hardware SSH.
 - **Architectural Remediation**: Unify global transport to `git_protocol: ssh`. All clone, fetch,
   checkout, and push actions route through OpenSSH wire protocol v2, authenticated via the
-  hardware-bound ECDSA P-256 key (`~/.ssh/zx0r_ecdsa-sha2-nistp256@github.pub`).
+  hardware-bound ECDSA P-384 key (`~/.ssh/id/zx0r_ecdsa-sha2-nistp384@github.pub`).
 
 ### 2.3 Telemetry Egress & Zero-Latency Execution
 
@@ -406,7 +406,7 @@ The platform includes an automated zero-trust diagnostic engine:
   [PASS] Credential storage backed by macOS Keychain (secure storage)
 
 3. Apple Secure Enclave & SSH Key Provenance
-  [PASS] Local Secure Enclave public key located at ~/.ssh/zx0r_ecdsa-sha2-nistp256@github.pub
+  [PASS] Local Secure Enclave public key located at ~/.ssh/id/zx0r_ecdsa-sha2-nistp384@github.pub
   [PASS] Secure Enclave hardware key actively registered in GitHub account
 
 4. Transport Protocol Alignment

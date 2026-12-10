@@ -5,7 +5,7 @@
 #    ██╔██╗     INTENT OVER DRIFT
 #   ██╔╝ ██╗    AUTOMATION WITH CONTROL
 #   ╚═╝  ╚═╝
-# Standards: OpenSSH 8.0+ | FIPS 186-4 ECDSA P-256 (Secure Enclave)
+# Standards: OpenSSH 8.0+ | FIPS 186-4 ECDSA P-384 (Secure Enclave)
 # Target   : ~/.config/gh/config.yml
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

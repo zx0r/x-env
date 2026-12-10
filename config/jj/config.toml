@@ -12,7 +12,7 @@
 #            Mergiraf 0.20+ | Secretive (SEP) 4.0+ | Touch ID | Neovim 0.12+
 # Target   : ~/.config/jj/config.toml
 # Standards: RFC 8308, OpenSSH PROTOCOL.sshsig, Strict XDG Base Directory Spec,
-#            FIPS 186-4 (ECDSA P-256 / Secure Enclave), TOML v1.0.0
+#            FIPS 186-4 (ECDSA P-384 / Secure Enclave), TOML v1.0.0
 # ==============================================================================
 
 # ------------------------------------------------------------------------------

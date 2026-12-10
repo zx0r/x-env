@@ -63,7 +63,7 @@ fi
 
 # --- 3. HARDWARE CRYPTOGRAPHIC KEY PROVENANCE ---
 echo -e "\n${BOLD}3. Apple Secure Enclave & SSH Key Provenance${NC}"
-PUBKEY_PATH="${HOME}/.ssh/zx0r_ecdsa-sha2-nistp256@github.pub"
+PUBKEY_PATH="${HOME}/.ssh/id/zx0r_ecdsa-sha2-nistp384@github.pub"
 if [[ -f "$PUBKEY_PATH" ]]; then
   pass "Local Secure Enclave public key located at ${PUBKEY_PATH}"
   LOCAL_KEY_PART=$(awk '{print $2}' "$PUBKEY_PATH")

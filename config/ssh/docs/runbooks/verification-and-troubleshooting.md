@@ -31,7 +31,7 @@ ssh -G openwrt | grep -E "hostname|stricthostkeychecking"
 SSH_AUTH_SOCK=~/.ssh/ssh_auth_sock ssh-add -l
 ```
 *Expected Output*:
-* Displays ECDSA P-256 public key fingerprint managed by Secretive.
+* Displays ECDSA P-384 public key fingerprint managed by Secretive.
 
 ### 1.4 Test Live GitHub Authentication
 ```bash
